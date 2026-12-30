@@ -125,24 +125,23 @@
   <div class="vid"><video preload="none" playsinline poster="static/img/poster.jpg" width="1920" height="1080"><source src="static/video/idem_video.mp4" type="video/mp4"></video><button type="button" id="vp" aria-label="Play the video"><svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div>
 </section>
 
-<section class="wrap two" id="limits">
-  <h2>What still fails</h2>
+<section class="wrap" id="limits">
   <div class="fail">
-    <div><p>With zero-shot masks IDEM keeps the identity of 19% of the moved objects, so most still lose it. About a third of the objects it misses are merged into something larger, like this can on a cart.</p>
+    <div><h2>What still fails</h2>
+    <p>With zero-shot masks IDEM keeps the identity of 19% of the moved objects, so most still lose it. About a third of the objects it misses are merged into something larger, like this can on a cart.</p>
     <p>It is not real time. The parallel back end processes 1.9 to 3.1 frames per second, without masks and features.</p></div>
     <div class="cans"><figure><img src="static/img/can_rgb.webp" width="350" height="334" alt="A can standing on a utility cart, outlined." loading="lazy"><figcaption>Input</figcaption></figure><figure><img src="static/img/can_gt.webp" width="350" height="334" alt="Ground truth: the can in teal, the cart in orange." loading="lazy"><figcaption>Ground truth</figcaption></figure><figure><img src="static/img/can_idem.webp" width="350" height="334" alt="IDEM: the can has the colour of the cart." loading="lazy"><figcaption>IDEM</figcaption></figure></div>
   </div>
 </section>
 
-<section class="wrap two" id="cite">
-  <h2>Citation</h2>
-  <div><pre id="bib">@article{zhang2026seeing,
-  title   = {Seeing Is Not Believing: Object Permanence for Online
-             Zero-Shot 3D Segmentation in a Changing World},
+<section class="wrap" id="cite">
+  <div class="bibh"><h2>Citation</h2><button id="copy" type="button">Copy BibTeX</button></div>
+  <pre id="bib">@article{zhang2026seeing,
+  title   = {Seeing Is Not Believing: Object Permanence for Online Zero-Shot 3D Segmentation in a Changing World},
   author  = {Zhang, Yuanyang and Yao, Li and Wang, Xinchao},
   journal = {arXiv preprint},
   year    = {2026}
-}</pre><button id="copy" type="button">Copy BibTeX</button></div>
+}</pre>
 </section>
 </main>
 <footer class="wrap"><p>Scenes from <a href="https://www.projectaria.com/datasets/adt/">Aria Digital Twin</a>, <a href="https://kaldir.vc.in.tum.de/scannetpp/">ScanNet++</a> and ReplicaCAD in Habitat.</p><p><a href="#top">Back to top</a></p></footer>
