@@ -91,3 +91,7 @@ The code is being prepared.
   year    = {2026}
 }
 ```
+
+## Acknowledgments
+
+IDEM uses masks from [CropFormer](https://github.com/qqlu/Entity) and features from [DINOv2](https://github.com/facebookresearch/dinov2) and [OpenCLIP](https://github.com/mlfoundations/open_clip). We thank the creators of [Aria Digital Twin](https://www.projectaria.com/datasets/adt/), [ScanNet++](https://kaldir.vc.in.tum.de/scannetpp/), [ScanNet](http://www.scan-net.org/), [3RScan](https://waldjohannau.github.io/RIO/), [HOI4D](https://hoi4d.github.io/) and [ReplicaCAD](https://aihabitat.org/datasets/replica_cad/) for their data, and the [Habitat](https://github.com/facebookresearch/habitat-sim) team for the simulator. We also thank the authors of [OnlineAnySeg](https://github.com/yjtang249/OnlineAnySeg), [EmbodiedSAM](https://github.com/xuxw98/ESAM), [Stream3D](https://cvpr.thecvf.com/virtual/2026/poster/40547), [DualMap](https://github.com/Eku127/DualMap), [SAM 2](https://github.com/facebookresearch/sam2) and [IGGT4D](https://github.com/HorizonRobotics/IGGT4D), whose methods we compare with.
