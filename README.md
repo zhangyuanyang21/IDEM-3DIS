@@ -1,20 +1,81 @@
-# Seeing Is Not Believing: Object Permanence for Online Zero-Shot 3D Segmentation in a Changing World
+<h1 align="center">Seeing Is Not Believing</h1>
 
-Yuanyang Zhang<sup>1,2</sup>, Li Yao<sup>1,†</sup>, Xinchao Wang<sup>2</sup>
+<h3 align="center">Object Permanence for Online Zero-Shot 3D Segmentation in a Changing World</h3>
 
-<sup>1</sup> School of Computer Science and Engineering, Southeast University, Nanjing, China<br>
-<sup>2</sup> National University of Singapore, Singapore<br>
-<sup>†</sup> Corresponding author
+<div align="center">
+  <a href="https://zhangyuanyang21.github.io/IDEM-3DIS/"><img src="https://img.shields.io/badge/Project-Page-07706A" alt="Project Page"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/Paper-arXiv_soon-B31B1B?logo=arxiv&logoColor=white" alt="Paper · arXiv soon"></a>
+  <a href="#code"><img src="https://img.shields.io/badge/Code-in_preparation-000000?logo=github&logoColor=white" alt="Code · in preparation"></a>
+</div>
 
-**[Project page](https://zhangyuanyang21.github.io/IDEM-3DIS/)** with an interactive comparison and the video. The arXiv link will be added once the paper is announced.
+<p align="center">
+  Yuanyang Zhang<sup>1,2</sup>,
+  Li Yao<sup>1,†</sup>,
+  Xinchao Wang<sup>2</sup><br>
+  <sup>1</sup> Southeast University&nbsp;&nbsp; <sup>2</sup> National University of Singapore<br>
+  <sub><sup>†</sup> Corresponding author</sub>
+</p>
 
-[![Teaser](static/img/teaser.jpg)](https://zhangyuanyang21.github.io/IDEM-3DIS/)
+<p align="center">
+  <a href="#main-results">Results</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="https://zhangyuanyang21.github.io/IDEM-3DIS/#video">Video</a> ·
+  <a href="#code">Code</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
-**Seeing is not believing.** A can is carried from a table (1) by hand (2) to a bin (3). Stream3D leaves a ghost at the old place and merges the can into the bin. Learned association takes the can for a new object. IDEM keeps its identity. In a static scene (bottom), learned association relocates objects 738 times and IDEM never.
+**IDEM** builds a 3D instance map online while people move things around. It tests whether an object has really moved before it changes the map, so that a moved object can keep its identity and everything else stays in place.
 
-## Abstract
+Both maps below are built from the same video. The **baseline** relocates whatever it recognizes elsewhere. It gives the carried bird house a new identity and never corrects it.
 
-Online zero-shot 3D instance segmentation lifts 2D foundation-model masks into a growing map and usually assumes that the scene does not change. However, people may move objects during the scan. The map then keeps a ghost at the old place and may erase the object at the new place or treat it as new. A natural remedy is to learn which object each mask shows and relocate the object when its mask appears elsewhere. Yet even with correct identities, this wrongly relocates objects hundreds of times per scene on a static indoor benchmark, because the mask may show another part of the same object. We therefore present Identity DEcoupled from Motion (IDEM), which treats a move as a hypothesis to test, not a consequence of recognizing the object. A learned network scores whether a mask shows another object, the same object in place or the same object moved, and IDEM relocates the object only if a move explains the mask better than no move. As the old place is often seen empty only after the object appears elsewhere, or never, IDEM keeps identities open for a fixed lag and restores them by matching new objects to earlier ones no longer seen. With CropFormer masks on 60 test recordings from the public Aria Digital Twin dataset, existing online zero-shot segmenters recover at most 9% of the moved objects. Our own hybrid of rules and learned association recovers 48% and keeps the identity of 8%, and IDEM raises these shares to 53% and 19%, at a higher AP50. Its gains in identity and AP50 also hold with SLAM poses, on synthetic scenes and in unseen rooms from 3RScan. On static ScanNet++, where every relocation is an error, IDEM makes about one per scene instead of hundreds and raises AP50 from the hybrid's 0.194 to 0.302.
+<p align="center">
+  <a href="https://zhangyuanyang21.github.io/IDEM-3DIS/">
+    <img src="static/img/demo.webp" width="100%" alt="A toy bird house is carried from the dining table to the coffee table. Both maps first take it for a new object. IDEM restores its original identity at frame 210, the baseline keeps a new identity to the end.">
+  </a>
+  <br>
+  <sub>Aria Digital Twin, ground-truth masks · <a href="https://zhangyuanyang21.github.io/IDEM-3DIS/">Interactive demo</a> · <a href="https://zhangyuanyang21.github.io/IDEM-3DIS/#video">Video (97 s)</a></sub>
+</p>
+
+## Main results
+
+We test on **60 Aria Digital Twin recordings with 478 moved objects** and on 19 static ScanNet++ scenes, where every relocation is an error. The methods in the chart use zero-shot CropFormer masks.
+
+<p align="center">
+  <img src="static/img/results.png" width="100%" alt="IDEM recovers 52.7% of the moved objects, keeps the identity of 19.2% and makes 1.1 false relocations per static scene. The geometry-first hybrid reaches 48.3%, 7.9% and 394.">
+</p>
+
+Learned everywhere and the geometry-first hybrid are our own baselines. A dash means not measured or not comparable. Even with IDEM, most moved objects still lose their identity.
+
+<details>
+<summary>All methods, with AP50</summary>
+
+| Method | AP50, objects move | Moved objects recovered | Identity kept | AP50, static | False relocations per static scene |
+|:--|--:|--:|--:|--:|--:|
+| ESAM-E | 0.015 | 7.1% | – | 0.101 | – |
+| OnlineAnySeg <sup>a</sup> | 0.040 | 5.8% | – | 0.245 | – |
+| Stream3D | 0.046 | 8.9% | – | 0.203 | – |
+| IGGT4D tracking | 0.101 | 39.7% | 5.9% | 0.095 | 1,023 |
+| SAM 2 tracking | 0.115 | 42.1% | 7.1% | 0.102 | 507 |
+| DualMap <sup>b</sup> | 0.257 | 22.9% | – | **0.350** | – |
+| Learned everywhere | 0.225 | 46.2% | 8.2% | 0.204 | 1,444 |
+| Geometry-first hybrid | 0.243 | 48.3% | 7.9% | 0.194 | 394 |
+| **IDEM (ours)** | **0.270** | **52.7%** | **19.2%** | 0.302 | **1.1** |
+
+<sup>a</sup> Runs out of memory on long sequences and is averaged over those it completes.<br>
+<sup>b</sup> Uses its own detector and maps only detected objects, so its AP50 is measured on a smaller domain.<br>
+The [project page](https://zhangyuanyang21.github.io/IDEM-3DIS/#results) also has the results with ground-truth masks.
+
+</details>
+
+## How it works
+
+Recognizing an object does not show that it moved, because a mask may show another part of the same object. For every mask and candidate object, one network therefore scores three explanations: another object, the same object in place, and the same object moved. IDEM relocates the object only if a move explains the mask better than no move.
+
+The old place is often seen empty too late. IDEM keeps identities open for a fixed lag and corrects them when the evidence arrives.
+
+<p align="center">
+  <a href="static/img/method.webp"><img src="static/img/method.webp" width="100%" alt="Overview of IDEM: a likelihood network scores three hypotheses for each mask, and the map holds revisable beliefs about voxel ownership, object presence and instance identity."></a>
+</p>
 
 ## Code
 

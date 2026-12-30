@@ -122,3 +122,60 @@ footer{border-top:1px solid var(--rule);padding-block:26px 48px;font-size:15px;c
  .panes figcaption{line-height:1.25}.map .lens{border-width:3px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* v2 */
+section[id],header[id]{scroll-margin-top:64px}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--rule);font-size:16px;font-weight:560}
+.bar .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.bar a{text-decoration:none}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:680;font-stretch:112%;margin-right:auto}
+.logo i{width:18px;height:18px;border-radius:50%;border:5px solid var(--same)}
+.toc{display:flex;gap:28px}.act{display:flex;gap:10px}
+.b1,.b2{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:3px;white-space:nowrap}
+.b2{box-shadow:inset 0 0 0 1.5px var(--ink)}.b2:hover{color:#fff;background:var(--ink)}
+.b1{color:#fff;background:var(--ink)}.b1.off{color:var(--soft);background:var(--stage)}
+.head{padding-block:clamp(22px,2vw,30px) clamp(20px,1.8vw,26px);text-align:center}
+h1{font-size:clamp(38px,5.4vw,76px)}
+.sub{margin:clamp(12px,1.1vw,16px) auto 0;font-size:clamp(18px,1.75vw,25px)}
+.names{margin-top:14px;font-size:19px}.names span{margin:0 11px}.aff{margin-top:2px;font-size:15px}.aff sup:not(:first-child){margin-left:12px}
+.stage{padding-block:clamp(22px,1.8vw,26px) clamp(36px,3.4vw,52px)}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 40px;margin-bottom:14px}
+.lead h2{font-size:clamp(22px,2vw,28px)}
+.key{margin:0;gap:4px 24px}
+#follow .wrap{max-width:1216px}
+#follow .cap{margin-top:30px}
+.time{margin-top:14px}
+.say{margin-top:14px;font-size:clamp(19px,1.55vw,22px);min-height:4.2em}
+.tldr{font-size:clamp(22px,2.5vw,34px);line-height:1.34;font-weight:480;letter-spacing:-.012em;max-width:33em;text-wrap:pretty}
+.tldr b{font-weight:680;color:var(--same-d)}
+section.wrap,section.wrap:not(.still),section+section.wrap:not(.still){padding-block:clamp(48px,5.4vw,80px)}
+#static,section.wrap#method{padding-top:0}
+.two{align-items:end}#limits,#cite,#results .two{align-items:start}
+.wipe{margin-top:30px}.wipe img{aspect-ratio:1400/760}
+.hyp{border:0;margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.hyp svg{max-width:300px}
+.hyp svg,.bel svg{display:block;width:100%;height:auto;font-family:inherit}
+.hyp figcaption,.bel figcaption{color:var(--soft);font-size:17px;line-height:1.5;margin-top:12px}
+.hyp b,.bel b{display:block;color:var(--ink);font-weight:640;font-size:19px}
+.bel{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,5vw,72px);margin-top:44px;padding-top:36px;border-top:1px solid var(--rule)}
+.full{margin-top:36px}.full summary{cursor:pointer;font-weight:560;width:max-content}.full img{display:block;width:100%;height:auto;margin-top:20px}
+.pick{margin:24px 0 20px}
+.tri div{background:#fff}
+.vid{position:relative;margin-top:26px}.vid video{margin:0;border:0}
+.vid button{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;padding:0;display:grid;place-items:center}
+section.wrap#limits{padding-block:clamp(48px,5.4vw,80px) 0}
+section.wrap#cite{padding-block:clamp(40px,4.6vw,68px)}
+.fail{grid-template-columns:minmax(0,1fr);gap:24px}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media (max-width:900px){
+ .toc{display:none}.bar .wrap{gap:12px}.hyp{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bel{grid-template-columns:1fr}
+ .full a{display:block;overflow-x:auto}.full img{width:940px;max-width:none}
+ .p-in .say{min-height:0}
+}
+@media (max-width:560px){
+ .hyp{grid-template-columns:1fr}.hyp figure{display:grid;grid-template-columns:46% 1fr;gap:16px;align-items:center}.hyp figcaption{margin:0}
+ .names span{margin:0 7px}.names{font-size:17px}.vid button{width:64px;height:64px;margin:-32px}.key{gap:4px 16px;font-size:14px}
+}
+#more.stage,#video.stage{padding-block:clamp(36px,3.6vw,54px)}
+@media (min-width:901px){.map{aspect-ratio:730/700;overflow:hidden}#cL,#cN,.map svg{transform:translateY(-3%)}.time{margin-top:8px}}
+@media print{.bar{position:static}}

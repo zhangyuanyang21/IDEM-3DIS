@@ -44,5 +44,6 @@ function tab(m){const r=R[m],best=[1,2,3,4,5].map(c=>{const v=r.map(x=>x[c]).fil
   $('tb').innerHTML=r.map((x,i)=>{const b=c=>x[c]===best[c-1]?' best':'',n=(c,f)=>x[c]===null?'–':f(x[c]);
    return `<tr class="${i===r.length-1?'us':''}"><td>${x[0]}</td><td class="${b(1)}">${n(1,v=>v.toFixed(3))}</td><td class="${b(2)}">${n(2,pc)}</td><td class="id${b(3)}"><span>${x[3]===null?'<i style="width:0"></i>–':`<i style="width:${x[3]/.3*100}%"></i>${pc(x[3])}`}</span></td><td class="${b(4)}">${n(4,v=>v.toFixed(3))}</td><td class="${b(5)}">${n(5,v=>v.toLocaleString('en-US'))}</td></tr>`}).join('')}
 document.querySelectorAll('[name=mk]').forEach(e=>e.onchange=()=>tab(e.value));tab('cf');
+{const v=document.querySelector('.vid video');$('vp').onclick=()=>{v.controls=true;v.play();$('vp').remove();v.focus()}}
 $('copy').onclick=async e=>{const t=$('bib').textContent;try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(_){const s=getSelection(),g=document.createRange();g.selectNodeContents($('bib'));s.removeAllRanges();s.addRange(g);e.target.textContent='Selected, press Ctrl+C'}setTimeout(()=>e.target.textContent='Copy BibTeX',2000)};
 })();
