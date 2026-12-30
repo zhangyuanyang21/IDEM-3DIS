@@ -90,7 +90,7 @@
 <path d="M76 186H556" stroke="#cfd3d7" stroke-width="1.5"/>
 <path d="M76 44H360V88H408V130H456V160H504V174H556" fill="none" stroke="#0d9e94" stroke-width="5" stroke-linejoin="round"/>
 <circle cx="360" cy="66" r="6" fill="#fff" stroke="#22262d" stroke-width="3"/><circle cx="408" cy="109" r="6" fill="#fff" stroke="#22262d" stroke-width="3"/><circle cx="456" cy="145" r="6" fill="#fff" stroke="#22262d" stroke-width="3"/><circle cx="504" cy="167" r="6" fill="#fff" stroke="#22262d" stroke-width="3"/>
-<text x="133" y="214" text-anchor="middle" font-size="17" fill="#5d6470">seen there</text><text x="275" y="214" text-anchor="middle" font-size="17" fill="#5d6470">camera elsewhere</text><text x="458" y="214" text-anchor="middle" font-size="17" fill="#5d6470">old place seen empty</text></svg><figcaption><b>Is it still there?</b>The belief drops only when the camera sees the old place empty. The object is then easier to recognize elsewhere.</figcaption></figure>
+<text x="133" y="214" text-anchor="middle" font-size="17" fill="#5d6470">seen there</text><text x="275" y="214" text-anchor="middle" font-size="17" fill="#5d6470">camera elsewhere</text><text x="458" y="214" text-anchor="middle" font-size="17" fill="#5d6470">seen empty</text></svg><figcaption><b>Is it still there?</b>The belief drops only when the camera sees the old place empty. The object is then easier to recognize elsewhere.</figcaption></figure>
     <figure><svg viewBox="0 0 560 236" role="img" aria-label="A new instance appears first. When the old place is seen empty, it is matched to the original instance and takes its identity.">
 <text x="0" y="69" font-size="17" fill="#5d6470">old place</text><text x="0" y="143" font-size="17" fill="#5d6470">new place</text>
 <rect x="96" y="48" width="294" height="30" fill="#0d9e94"/><rect x="390" y="48" width="166" height="30" fill="none" stroke="#22262d" stroke-width="2" stroke-dasharray="6 5"/>
@@ -121,8 +121,9 @@
 </section>
 
 <section class="stage" id="video">
-  <div class="wrap"><div class="two"><h2>Video</h2><p>The bird house, the can of Figure 1 and a static scene, in 97 seconds. No audio.</p></div>
-  <div class="vid"><video preload="none" playsinline poster="static/img/poster.jpg" width="1920" height="1080"><source src="static/video/idem_video.mp4" type="video/mp4"></video><button type="button" id="vp" aria-label="Play the video"><svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></div>
+  <div class="wrap"><div class="two"><h2>Video</h2><p>Three examples in 97 seconds, no audio. Jump to any of them.</p></div>
+  <div class="vid"><video preload="none" playsinline poster="static/img/poster.jpg" width="1920" height="1080"><source src="static/video/idem_video.mp4" type="video/mp4"></video><button type="button" id="vp" aria-label="Play the video"><svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+  <div class="pick" id="chap" role="group" aria-label="Jump to a part of the video"><button type="button" data-t="9.5">The bird house <small>0:09</small></button><button type="button" data-t="44.1">A can put on a bin <small>0:44</small></button><button type="button" data-t="60.6">A static scene <small>1:00</small></button><button type="button" data-t="86.8">How typical are they? <small>1:27</small></button></div></div>
 </section>
 
 <section class="wrap" id="limits">
