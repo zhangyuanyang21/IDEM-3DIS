@@ -6,17 +6,11 @@ Yuanyang Zhang<sup>1,2</sup>, Li Yao<sup>1,†</sup>, Xinchao Wang<sup>2</sup>
 <sup>2</sup> National University of Singapore, Singapore<br>
 <sup>†</sup> Corresponding author
 
-**Paper:** arXiv link will be added once it is announced.
+**[Project page](https://zhangyuanyang21.github.io/IDEM-3DIS/)** with an interactive comparison and the video. The arXiv link will be added once the paper is announced.
 
-![Teaser](assets/teaser.png)
+[![Teaser](static/img/teaser.jpg)](https://zhangyuanyang21.github.io/IDEM-3DIS/)
 
 **Seeing is not believing.** A can is carried from a table (1) by hand (2) to a bin (3). Stream3D leaves a ghost at the old place and merges the can into the bin. Learned association takes the can for a new object. IDEM keeps its identity. In a static scene (bottom), learned association relocates objects 738 times and IDEM never.
-
-## Supplementary video
-
-[![Click to watch the video](assets/video_preview.jpg)](assets/idem_video.mp4)
-
-Click the image to open the video (97 s, no audio). Its three parts show an identity revision as it unfolds, the final maps of the figure above, and a static scene.
 
 ## Abstract
 
@@ -25,3 +19,14 @@ Online zero-shot 3D instance segmentation lifts 2D foundation-model masks into a
 ## Code
 
 The code is being prepared.
+
+## Citation
+
+```bibtex
+@article{zhang2026seeing,
+  title   = {Seeing Is Not Believing: Object Permanence for Online Zero-Shot 3D Segmentation in a Changing World},
+  author  = {Zhang, Yuanyang and Yao, Li and Wang, Xinchao},
+  journal = {arXiv preprint},
+  year    = {2026}
+}
+```

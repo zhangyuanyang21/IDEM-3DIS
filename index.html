@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeing Is Not Believing: Object Permanence for Online Zero-Shot 3D Segmentation in a Changing World</title>
+<meta name="description" content="IDEM keeps the identity of objects that are moved during a 3D scan, and leaves objects alone when nothing moved.">
+<meta property="og:title" content="Seeing Is Not Believing: Object Permanence for Online Zero-Shot 3D Segmentation in a Changing World">
+<meta property="og:description" content="IDEM keeps the identity of objects that are moved during a 3D scan, and leaves objects alone when nothing moved.">
+<meta property="og:image" content="https://zhangyuanyang21.github.io/IDEM-3DIS/static/img/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230d9e94' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="static/font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header class="wrap head">
+  <h1>Seeing is not believing</h1>
+  <p class="sub">Object permanence for online zero-shot 3D segmentation in a changing world</p>
+  <div class="who">
+    <div>
+      <p class="names"><span>Yuanyang Zhang<sup>1,2</sup></span> <span>Li Yao<sup>1,†</sup></span> <span>Xinchao Wang<sup>2</sup></span></p>
+      <p class="aff"><sup>1</sup>Southeast University, <sup>2</sup>National University of Singapore, <sup>†</sup>corresponding author</p>
+    </div>
+    <ul class="links">
+      <li><span class="off">Paper <small>on arXiv soon</small></span></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="https://github.com/zhangyuanyang21/IDEM-3DIS">Code <small>coming</small></a></li>
+      <li><a href="#cite">Cite</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="stage" id="follow" aria-labelledby="follow-h">
+  <div class="wrap">
+    <div class="lead">
+      <h2 id="follow-h">Someone carries a toy bird house across the room. Does the map know it is the same one?</h2>
+      <p>Drag along the timeline. Both maps are built online from the input video. IDEM gives the object its old identity back; the baseline never does.</p>
+    </div>
+    <div class="panes">
+      <figure class="p-in"><figcaption>Input video</figcaption><canvas id="cr" width="640" height="480" role="img" aria-label="Input video frame"></canvas>
+        <p id="say" class="say" aria-live="polite"></p></figure>
+      <figure class="p-map"><figcaption>Learned everywhere <span>baseline</span></figcaption><div class="map"><canvas id="cL" width="730" height="760" role="img" aria-label="Map of the baseline"></canvas><canvas class="lens" id="lL" width="300" height="300" aria-hidden="true"></canvas><svg id="sL" viewBox="0 0 730 760" aria-hidden="true"></svg><p class="tag" id="tL"></p></div></figure>
+      <figure class="p-map"><figcaption>IDEM <span>ours</span></figcaption><div class="map"><canvas id="cN" width="730" height="760" role="img" aria-label="Map of IDEM"></canvas><canvas class="lens" id="lN" width="300" height="300" aria-hidden="true"></canvas><svg id="sN" viewBox="0 0 730 760" aria-hidden="true"></svg><p class="tag" id="tN"></p></div></figure>
+    </div>
+    <div class="time">
+      <button id="play" type="button">Play</button>
+      <div class="rails">
+        <div class="ev" id="ev" aria-hidden="true"></div>
+        <div class="rail" id="rL"></div><div class="rail" id="rN"></div>
+        <i class="head-l" id="ph" aria-hidden="true"></i>
+        <input id="t" type="range" min="70" max="400" step="10" value="70" aria-label="Frame of the video">
+      </div>
+      <div class="rn" aria-hidden="true"><b>Baseline</b><b>IDEM</b></div>
+    </div>
+    <ul class="key"><li class="k1">original identity</li><li class="k2">new identity</li><li class="k0">carried, out of view</li><li class="kd">where it stood before</li></ul>
+  </div>
+</section>
+
+<section class="wrap" id="abstract">
+  <h2>Abstract</h2>
+  <p class="abs">Online zero-shot 3D instance segmentation lifts 2D foundation-model masks into a growing map and usually assumes that the scene does not change. However, people may move objects during the scan. The map then keeps a ghost at the old place and may erase the object at the new place or treat it as new. A natural remedy is to learn which object each mask shows and relocate the object when its mask appears elsewhere. Yet even with correct identities, this wrongly relocates objects hundreds of times per scene on a static indoor benchmark, because the mask may show another part of the same object. We therefore present Identity DEcoupled from Motion (IDEM), which treats a move as a hypothesis to test, not a consequence of recognizing the object. A learned network scores whether a mask shows another object, the same object in place or the same object moved, and IDEM relocates the object only if a move explains the mask better than no move. As the old place is often seen empty only after the object appears elsewhere, or never, IDEM keeps identities open for a fixed lag and restores them by matching new objects to earlier ones no longer seen. With CropFormer masks on 60 test recordings from the public Aria Digital Twin dataset, existing online zero-shot segmenters recover at most 9% of the moved objects. Our own hybrid of rules and learned association recovers 48% and keeps the identity of 8%, and IDEM raises these shares to 53% and 19%, at a higher AP50. Its gains in identity and AP50 also hold with SLAM poses, on synthetic scenes and in unseen rooms from 3RScan. On static ScanNet++, where every relocation is an error, IDEM makes about one per scene instead of hundreds and raises AP50 from the hybrid's 0.194 to 0.302.</p>
+</section>
+
+<section class="wrap still" id="static">
+  <div class="two">
+    <h2>Recognizing an object does not show that it moved</h2>
+    <div><p>The obvious remedy is to learn which object a mask shows, and to relocate that object whenever its mask appears elsewhere. But a mask can also show another part of an object that never moved.</p>
+    <p>Nothing moves in this office. Red marks everything the baseline has relocated.</p></div>
+  </div>
+  <div class="wipe" id="wipe" style="--x:70%">
+    <img src="static/img/static_ours.webp" width="1400" height="1100" alt="Final map of IDEM in a static office: no instance was relocated." loading="lazy">
+    <img class="top" src="static/img/static_learned.webp" width="1400" height="1100" alt="Final map of the baseline in the same office: most of the floor, desks and chairs are red because they were relocated." loading="lazy">
+    <p class="cnt l"><strong>738</strong> false relocations<br>Learned everywhere</p>
+    <p class="cnt r"><strong>0</strong> false relocations<br>IDEM</p>
+    <i aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="70" aria-label="Compare the baseline with IDEM">
+  </div>
+  <p class="cap">One ScanNet++ development scene, ground-truth masks. Over the 19 static test scenes the average is 772 relocations against 1.2.</p>
+</section>
+
+<section class="wrap" id="method">
+  <div class="two">
+    <h2>A move is a hypothesis to test</h2>
+    <div><p>For every mask and every candidate object, one network scores three explanations. IDEM relocates the object only if the third explains the mask better than the second.</p>
+    <dl class="hyp"><div><dt>Another object</dt><dd>Start a new instance if nothing else matches.</dd></div><div><dt>Same object, in place</dt><dd>Fuse the mask where the object stands.</dd></div><div><dt>Same object, moved</dt><dd>Relocate it and keep its identity.</dd></div></dl></div>
+  </div>
+  <figure class="wide"><a href="static/img/method.webp" aria-label="Open the method figure at full size"><img src="static/img/method.webp" width="2774" height="758" alt="Overview of IDEM. A likelihood network scores three hypotheses for each mask and candidate object. The map holds three revisable beliefs: voxel ownership, object presence and instance identity." loading="lazy"></a></figure>
+  <div class="bel">
+    <div><h3>Which voxels it owns</h3><p>Evidence fades only when a new view contradicts it, never just because time passes.</p></div>
+    <div><h3>Whether it is still there</h3><p>Belief drops when the camera sees the old place empty. That makes the object easier to recognize elsewhere.</p></div>
+    <div><h3>Which object it is</h3><p>In 45% of test moves the old place is seen empty too late or never. Identities therefore stay open for a fixed lag and are corrected when evidence arrives.</p></div>
+  </div>
+</section>
+
+<section class="stage" id="more">
+  <div class="wrap">
+    <div class="two"><h2>After the move</h2><p>Final maps with zero-shot masks. The dashed circle is where the object stood first. These five objects were picked because IDEM keeps them and the hybrid does not.</p></div>
+    <div class="pick" id="pick" role="group" aria-label="Choose an object"></div>
+    <div class="tri" id="tri"></div>
+  </div>
+</section>
+
+<section class="wrap" id="results">
+  <div class="two"><h2>Results</h2>
+  <div><p>IDEM recovers the most moved objects and keeps the identity of more than twice as many as any other method measured here. In static scenes it makes about one relocation instead of hundreds.</p>
+  <fieldset class="sw"><legend>2D masks</legend><label><input type="radio" name="mk" value="cf" checked>CropFormer (zero-shot)</label><label><input type="radio" name="mk" value="gt">Ground truth</label></fieldset></div></div>
+  <div class="scroll"><table><thead><tr><th rowspan="2" scope="col">Method</th><th colspan="3" scope="colgroup">Objects move (Aria Digital Twin)</th><th colspan="2" scope="colgroup">Nothing moves (ScanNet++)</th></tr>
+  <tr><th scope="col">AP50</th><th scope="col">Moved objects recovered</th><th scope="col">Identity kept</th><th scope="col">AP50</th><th scope="col">False relocations per scene</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="cap">60 Aria Digital Twin test sequences with 478 moved objects, and 19 ScanNet++ test scenes. <sup>a</sup> Runs out of memory on long sequences and is averaged over those it completes. <sup>b</sup> Uses its own detector and maps only detected objects, so its AP50 is measured on a smaller domain. A dash means not measured or not comparable.</p>
+</section>
+
+<section class="wrap two" id="limits">
+  <h2>What still fails</h2>
+  <div class="fail">
+    <div><p>Most moved objects still lose their identity. With zero-shot masks IDEM keeps 19% of them.</p>
+    <p>About a third of the objects it misses are merged into something larger. Here a can put on a cart becomes part of the cart.</p>
+    <p>IDEM does not run in real time. Its parallel back end processes 1.9 to 3.1 frames per second, without masks and features.</p></div>
+    <div class="cans"><figure><img src="static/img/can_rgb.webp" width="350" height="334" alt="A can standing on a utility cart, outlined." loading="lazy"><figcaption>Input</figcaption></figure><figure><img src="static/img/can_gt.webp" width="350" height="334" alt="Ground truth: the can in teal, the cart in orange." loading="lazy"><figcaption>Ground truth</figcaption></figure><figure><img src="static/img/can_idem.webp" width="350" height="334" alt="IDEM: the can has the colour of the cart." loading="lazy"><figcaption>IDEM</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="wrap" id="video">
+  <h2>Video</h2>
+  <video controls preload="none" playsinline poster="static/img/poster.jpg" width="1920" height="1080"><source src="static/video/idem_video.mp4" type="video/mp4"></video>
+  <p class="cap">97 seconds, no audio.</p>
+</section>
+
+<section class="wrap two" id="cite">
+  <h2>Cite</h2>
+  <div><pre id="bib">@article{zhang2026seeing,
+  title   = {Seeing Is Not Believing: Object Permanence for Online
+             Zero-Shot 3D Segmentation in a Changing World},
+  author  = {Zhang, Yuanyang and Yao, Li and Wang, Xinchao},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre><button id="copy" type="button">Copy BibTeX</button></div>
+</section>
+</main>
+<footer class="wrap"><p>Scenes from <a href="https://www.projectaria.com/datasets/adt/">Aria Digital Twin</a>, <a href="https://kaldir.vc.in.tum.de/scannetpp/">ScanNet++</a> and ReplicaCAD in Habitat.</p></footer>
+<script>const SEQ={"W":730,"H":760,"frames":[{"k":70,"L":{"s":"orig","xy":[363.8,626.2]},"N":{"s":"orig","xy":[363.8,626.2]},"vis":true},{"k":80,"L":{"s":"orig","xy":[363.8,626.2]},"N":{"s":"orig","xy":[363.8,626.2]},"vis":true},{"k":90,"L":{"s":"orig","xy":[371.0,632.2]},"N":{"s":"orig","xy":[371.0,632.2]},"vis":true},{"k":100,"L":{"s":"orig","xy":[404.9,618.8]},"N":{"s":"orig","xy":[404.9,618.8]},"vis":true},{"k":110,"L":{"s":"orig","xy":[434.1,551.1]},"N":{"s":"orig","xy":[434.1,551.1]},"vis":true},{"k":120,"L":{"s":"unseen","xy":[387.0,470.5]},"N":{"s":"unseen","xy":[387.0,470.5]},"vis":false},{"k":130,"L":{"s":"new","xy":[330.6,401.1]},"N":{"s":"new","xy":[330.6,401.1]},"vis":true},{"k":140,"L":{"s":"new","xy":[326.6,320.8]},"N":{"s":"new","xy":[326.6,320.8]},"vis":true},{"k":150,"L":{"s":"new","xy":[310.1,259.6]},"N":{"s":"new","xy":[310.1,259.6]},"vis":true},{"k":160,"L":{"s":"new","xy":[277.9,200.0]},"N":{"s":"new","xy":[277.9,200.0]},"vis":true},{"k":170,"L":{"s":"new","xy":[295.2,166.3]},"N":{"s":"new","xy":[295.2,166.3]},"vis":true},{"k":180,"L":{"s":"new","xy":[331.4,139.5]},"N":{"s":"new","xy":[331.4,139.5]},"vis":true},{"k":190,"L":{"s":"new","xy":[356.1,156.9]},"N":{"s":"new","xy":[356.1,156.9]},"vis":true},{"k":200,"L":{"s":"new","xy":[364.4,196.1]},"N":{"s":"new","xy":[364.4,196.1]},"vis":true},{"k":210,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":220,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":230,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":true},{"k":240,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":true},{"k":250,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":260,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":270,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":true},{"k":280,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":true},{"k":290,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":300,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":310,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":320,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":330,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":true},{"k":340,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":true},{"k":350,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":360,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":370,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":380,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":390,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false},{"k":400,"L":{"s":"new","xy":[366.0,197.2]},"N":{"s":"orig","xy":[366.0,197.2]},"vis":false}],"old":[363.8,626.2]};</script>
+<script src="static/main.js"></script>
+</body>
+</html>
