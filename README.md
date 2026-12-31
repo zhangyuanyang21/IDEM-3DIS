@@ -4,7 +4,7 @@
 
 <div align="center">
   <a href="https://zhangyuanyang21.github.io/IDEM-3DIS/"><img src="https://img.shields.io/badge/Project-Page-07706A" alt="Project Page"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/Paper-arXiv_soon-B31B1B?logo=arxiv&logoColor=white" alt="Paper · arXiv soon"></a>
+  <a href="https://arxiv.org/abs/2612.47963"><img src="https://img.shields.io/badge/arXiv-2612.47963-B31B1B?logo=arxiv&logoColor=white" alt="Paper · arXiv 2612.47963"></a>
   <a href="#code"><img src="https://img.shields.io/badge/Code-in_preparation-000000?logo=github&logoColor=white" alt="Code · in preparation"></a>
 </div>
 
@@ -87,7 +87,7 @@ The code is being prepared.
 @article{zhang2026seeing,
   title   = {Seeing Is Not Believing: Object Permanence for Online Zero-Shot 3D Segmentation in a Changing World},
   author  = {Zhang, Yuanyang and Yao, Li and Wang, Xinchao},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.47963},
   year    = {2026}
 }
 ```
